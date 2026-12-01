@@ -36,6 +36,7 @@ public class IncubatorBlockEntity extends BlockEntity {
             }
         }
     };
+
     public IncubatorBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.INCUBATOR_BE.get(), pos, blockState);
     }
@@ -85,18 +86,17 @@ public class IncubatorBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, IncubatorBlockEntity incubatorBlockEntity) {
         if (level.getRandom().nextDouble() < 0.005) {
-                LogUtils.getLogger().debug("Ticked!");
                 for (int i = 0; i < incubatorBlockEntity.inventory.getSlots(); ++i) {
                     if (!incubatorBlockEntity.inventory.getStackInSlot(i).isEmpty()) {
                         ItemStack item = incubatorBlockEntity.inventory.getStackInSlot(i);
                         if (item.get(ModDataComponents.MYCELIUM_GROWTH) != null) {
                             if (item.get(ModDataComponents.MYCELIUM_GROWTH) < 98) {
                                 item.set(ModDataComponents.MYCELIUM_GROWTH, item.get(ModDataComponents.MYCELIUM_GROWTH)+2);
-                                LogUtils.getLogger().debug(incubatorBlockEntity.inventory.getStackInSlot(i).get(ModDataComponents.MYCELIUM_GROWTH).toString());
+                                if (!level.isClientSide()) {
+                                    level.sendBlockUpdated(blockPos, blockState, blockState, 3);
+                                }
                             } else {
                                 item.set(ModDataComponents.MYCELIUM_GROWTH, 100);
-                                LogUtils.getLogger().debug("Max reached");
-                                LogUtils.getLogger().debug(incubatorBlockEntity.inventory.getStackInSlot(i).get(ModDataComponents.MYCELIUM_GROWTH).toString());
                             }
 
                         }

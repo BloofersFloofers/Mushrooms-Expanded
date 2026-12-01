@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bloofsmushroomsexpanded:item/waxpaper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bloofsmushroomsexpanded:wax_paper_used": 1
+      },
+      "model": "bloofsmushroomsexpanded:item/waxpaper_used"
+    }
+  ]
+}

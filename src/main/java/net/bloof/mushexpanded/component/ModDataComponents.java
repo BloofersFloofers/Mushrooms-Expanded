@@ -25,6 +25,8 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MYCELIUM_GROWTH = register("mycelium_growth",
             integerBuilder -> integerBuilder.networkSynchronized(ByteBufCodecs.VAR_INT).persistent(Codec.INT));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> USES_LEFT = register("uses_left",
+            integerBuilder -> integerBuilder.networkSynchronized(ByteBufCodecs.VAR_INT).persistent(Codec.INT));
 
 
     private static <T>DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name,

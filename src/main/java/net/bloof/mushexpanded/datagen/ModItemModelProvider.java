@@ -23,6 +23,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BLANCHED_RED_ALGAE.get());
         basicItem(ModItems.FILTER_CLOTH.get());
         basicItem(ModItems.AGAR_CUBE.get());
+        basicItem(ModItems.EMPTY_PETRI_DISH.get());
         //basicItem(ModItems.EMPTYAGARPLATE.get());
         blockItem(ModBlocks.PORTABELLA_MYCELIUM.getId());
         basicItemBlockNonBlock(ModBlocks.RED_ALGAE.getId());

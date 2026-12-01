@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import net.bloof.mushexpanded.block.entity.IncubatorBlockEntity;
 import net.bloof.mushexpanded.block.entity.ModBlockEntities;
 import net.bloof.mushexpanded.component.ModDataComponents;
+import net.bloof.mushexpanded.item.custom.AgarPlateItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -77,28 +78,33 @@ public class IncubatorBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 
-        if (level.getBlockEntity(pos) instanceof IncubatorBlockEntity incubatorBlockEntity) {
-            if (!stack.isEmpty()) {
-                for(int i = 0; i < incubatorBlockEntity.inventory.getSlots(); ++i) {
-                    if (incubatorBlockEntity.inventory.getStackInSlot(i).isEmpty()) {
-                        incubatorBlockEntity.inventory.insertItem(i, stack.copy(), false);
-                        stack.shrink(1);
-                        level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
-                        return ItemInteractionResult.SUCCESS;
+        if (hand == InteractionHand.MAIN_HAND) {
+            if (level.getBlockEntity(pos) instanceof IncubatorBlockEntity incubatorBlockEntity) {
+                if (!player.getItemInHand(hand).isEmpty()) {
+                    if (stack.getItem() instanceof AgarPlateItem && stack.get(ModDataComponents.FROM_MUSHROOM) != null) {
+                        for(int i = 0; i < incubatorBlockEntity.inventory.getSlots(); ++i) {
+                            if (incubatorBlockEntity.inventory.getStackInSlot(i).isEmpty()) {
+                                incubatorBlockEntity.inventory.insertItem(i, stack.copy(), false);
+                                stack.shrink(1);
+                                level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 2f);
+                                return ItemInteractionResult.SUCCESS;
+                            }
+                        }
                     }
-                }
-            } else {
-                for(int i = incubatorBlockEntity.inventory.getSlots()-1; i > -1; --i) {
-                    if (!incubatorBlockEntity.inventory.getStackInSlot(i).isEmpty()) {
-                        ItemStack item = incubatorBlockEntity.inventory.extractItem(i, 1, false);
-                        player.setItemInHand(InteractionHand.MAIN_HAND, item);
-                        //incubatorBlockEntity.clearSlot(i);
-                        level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
-                        return ItemInteractionResult.SUCCESS;
+                } else {
+                    for(int i = incubatorBlockEntity.inventory.getSlots()-1; i > -1; --i) {
+                        if (!incubatorBlockEntity.inventory.getStackInSlot(i).isEmpty()) {
+                            ItemStack item = incubatorBlockEntity.inventory.extractItem(i, 1, false);
+                            player.setItemInHand(InteractionHand.MAIN_HAND, item);
+                            //incubatorBlockEntity.clearSlot(i);
+                            level.playSound(player, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1f, 1f);
+                            return ItemInteractionResult.SUCCESS;
+                        }
                     }
                 }
             }
         }
+
         return ItemInteractionResult.FAIL;
     }
 

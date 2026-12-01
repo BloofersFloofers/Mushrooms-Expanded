@@ -3,6 +3,7 @@ package net.bloof.mushexpanded.block;
 import net.bloof.mushexpanded.MushExpanded;
 import net.bloof.mushexpanded.block.custom.*;
 import net.bloof.mushexpanded.item.ModItems;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -25,14 +26,22 @@ public class ModBlocks {
                     .pushReaction(PushReaction.DESTROY)
                     .randomTicks()
                     .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .dynamicShape()), false);
+                    .dynamicShape(), FastColor.ARGB32.color(240,250,232), FastColor.ARGB32.color(26, 25, 7)), false);
 
     public static final DeferredBlock<MyceliumBlock> PORTABELLA_MYCELIUM = registerBlock("portabella_mycelium",
             () -> new MyceliumBlock(BlockBehaviour.Properties.of()
                     .strength(4f)
                     .sound(SoundType.ROOTED_DIRT)
-                    .randomTicks(),
+                    .randomTicks()
+                    .noLootTable(),
                     PORTABELLA_MUSHROOM), true);
+
+    public static final DeferredBlock<DynamicMyceliumBlock> MYCELIAL_HAY = registerBlock("mycelial_hay",
+            () -> new DynamicMyceliumBlock(BlockBehaviour.Properties.of()
+                    .strength(0.5f)
+                    .sound(SoundType.CROP)
+                    .randomTicks()
+                    .noLootTable()), false);
 
     public static final DeferredBlock<RedAlgaeCrop> RED_ALGAE = registerBlock("red_algae",
             () -> new RedAlgaeCrop(BlockBehaviour.Properties.of().instabreak()

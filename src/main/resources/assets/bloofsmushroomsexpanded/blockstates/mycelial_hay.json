@@ -1,0 +1,147 @@
+{
+  "variants": {
+    "mycelial_growth=0,facing=east,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0",
+      "y": 270
+    },
+    "mycelial_growth=1,facing=east,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1",
+      "y": 270
+    },
+    "mycelial_growth=2,facing=east,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2",
+      "y": 270
+    },
+    "mycelial_growth=3,facing=east,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3",
+      "y": 270
+    },
+
+
+    "mycelial_growth=0,facing=north,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0",
+      "y": 180
+    },
+    "mycelial_growth=1,facing=north,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1",
+      "y": 180
+    },
+    "mycelial_growth=2,facing=north,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2",
+      "y": 180
+    },
+    "mycelial_growth=3,facing=north,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3",
+      "y": 180
+    },
+
+    "mycelial_growth=0,facing=south,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0"
+    },
+    "mycelial_growth=1,facing=south,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1"
+    },
+    "mycelial_growth=2,facing=south,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2"
+    },
+    "mycelial_growth=3,facing=south,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3"
+    },
+
+    "mycelial_growth=0,facing=west,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0",
+      "y": 90
+    },
+    "mycelial_growth=1,facing=west,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1",
+      "y": 90
+    },
+    "mycelial_growth=2,facing=west,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2",
+      "y": 90
+    },
+    "mycelial_growth=3,facing=west,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3",
+      "y": 90
+    },
+
+
+    "mycelial_growth=0,facing=up,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0",
+      "x": 90
+    },
+    "mycelial_growth=1,facing=up,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1",
+      "x": 90
+    },
+    "mycelial_growth=2,facing=up,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2",
+      "x": 90
+    },
+    "mycelial_growth=3,facing=up,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3",
+      "x": 90
+    },
+    "mycelial_growth=4,facing=up,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4",
+      "x": 90
+    },
+
+    "mycelial_growth=0,facing=down,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage0",
+      "x": 90
+    },
+    "mycelial_growth=1,facing=down,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage1",
+      "x": 90
+    },
+    "mycelial_growth=2,facing=down,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage2",
+      "x": 90
+    },
+    "mycelial_growth=3,facing=down,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage3",
+      "x": 90
+    },
+    "mycelial_growth=4,facing=down,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4",
+      "x": 90
+    },
+
+
+
+
+
+    "mycelial_growth=4,facing=east,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4",
+      "y": 270
+    },
+    "mycelial_growth=4,facing=north,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4",
+      "y": 180
+    },
+    "mycelial_growth=4,facing=south,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4"
+    },
+    "mycelial_growth=4,facing=west,wetness=0":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_stage4",
+      "y": 90
+    },
+
+    "mycelial_growth=4,facing=east,wetness=1":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_wet",
+      "y": 270
+    },
+    "mycelial_growth=4,facing=north,wetness=1":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_wet",
+      "y": 180
+    },
+    "mycelial_growth=4,facing=south,wetness=1":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_wet"
+    },
+    "mycelial_growth=4,facing=west,wetness=1":{
+      "model": "bloofsmushroomsexpanded:block/mycelial_hay_wet",
+      "y": 90
+    }
+  }
+}

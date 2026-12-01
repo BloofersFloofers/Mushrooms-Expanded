@@ -4,6 +4,7 @@ import net.bloof.mushexpanded.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -19,13 +20,19 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.function.Supplier;
+
 public class MushroomCrop extends Block {
+    public int color;
+    public int sporeColor;
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE;
     private static final VoxelShape[] SHAPE_BY_AGE;
-    public MushroomCrop(Properties properties) {
+    public MushroomCrop(Properties properties, int myceliumColor, int sporeColor) {
         super(properties);
         this.registerDefaultState((stateDefinition.any()).setValue(AGE, 0));
+        this.color = myceliumColor;
+        this.sporeColor = sporeColor;
     }
 
 
@@ -41,6 +48,14 @@ public class MushroomCrop extends Block {
 
     public int getAge(BlockState state) {
         return state.getValue(AGE);
+    }
+
+    public int getColor() {
+        return this.color;
+    }
+
+    public int getSporeColor() {
+        return this.sporeColor;
     }
 
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -61,7 +76,7 @@ public class MushroomCrop extends Block {
 
 
     protected boolean mayPlaceOn(BlockGetter level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(ModBlocks.PORTABELLA_MYCELIUM);
+        return level.getBlockState(pos.below()).is(ModBlocks.PORTABELLA_MYCELIUM) || level.getBlockState(pos.below()).getBlock() instanceof DynamicMyceliumBlock;
     }
 
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {

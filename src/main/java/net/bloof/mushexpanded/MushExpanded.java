@@ -1,17 +1,22 @@
 package net.bloof.mushexpanded;
 
 import net.bloof.mushexpanded.block.ModBlocks;
+import net.bloof.mushexpanded.block.custom.MushroomCrop;
 import net.bloof.mushexpanded.block.entity.ModBlockEntities;
 import net.bloof.mushexpanded.block.entity.renderer.IncubatorBlockEntityRenderer;
 import net.bloof.mushexpanded.component.ModDataComponents;
 import net.bloof.mushexpanded.item.ModItems;
+import net.bloof.mushexpanded.item.crafting.ModRecipeSerializer;
 import net.bloof.mushexpanded.util.ModItemProperties;
 import net.bloof.mushexpanded.worldgen.ModFeatures;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -52,6 +57,7 @@ public class MushExpanded {
 
         ModDataComponents.register(modEventBus);
         ModFeatures.register(modEventBus);
+        ModRecipeSerializer.register(modEventBus);
 
 
         // Register the item to a creative tab
@@ -69,6 +75,8 @@ public class MushExpanded {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.AGARPLATE);
             event.accept(ModItems.FILTER_CLOTH);
+            event.accept(ModItems.WAX_PAPER);
+            event.accept(ModItems.EMPTY_PETRI_DISH);
         }
 
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
@@ -80,6 +88,7 @@ public class MushExpanded {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModItems.PORTABELLA_MUSHROOM);
             event.accept(ModBlocks.RED_ALGAE);
+            //event.accept(ModBlocks.MYCELIAL_HAY);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
@@ -105,6 +114,42 @@ public class MushExpanded {
         @SubscribeEvent
         public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlockEntities.INCUBATOR_BE.get(), IncubatorBlockEntityRenderer::new);
+        }
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register(
+                    (itemStack , tintIndex) -> {
+                        if (tintIndex > 0) {
+                            Block block = itemStack.get(ModDataComponents.FROM_MUSHROOM);
+                            if (block instanceof MushroomCrop mushroom) {
+                                if (itemStack.get(ModDataComponents.MYCELIUM_GROWTH)!= null) {
+                                    if (itemStack.get(ModDataComponents.MYCELIUM_GROWTH) < 25) {
+                                        return mushroom.getSporeColor();
+                                    } else {
+                                        return mushroom.getColor();
+                                    }
+                                }
+                            }
+                        }
+                        return  -1;
+
+                    },
+                    ModItems.AGARPLATE.get()
+            );
+            event.register(
+                    (itemStack , tintIndex) -> {
+                        if (tintIndex > 0) {
+                            Block block = itemStack.get(ModDataComponents.FROM_MUSHROOM);
+                            if (block instanceof MushroomCrop mushroom) {
+                                return mushroom.getSporeColor();
+                            }
+                        }
+                        return  -1;
+
+                    },
+                    ModItems.WAX_PAPER.get()
+            );
+
         }
     }
 

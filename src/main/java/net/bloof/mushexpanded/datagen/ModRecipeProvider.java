@@ -32,6 +32,12 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_agar", has(ModItems.AGAR_CUBE))
                 .save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EMPTY_PETRI_DISH.get(), 4)
+                .pattern("GG")
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+                .save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FILTER_CLOTH.get())
                         .define('S', Items.STRING)
                         .pattern("SSS")
@@ -45,6 +51,19 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         .pattern("AA")
                         .unlockedBy("has_agar", has(ModItems.AGAR_CUBE)).save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.INCUBATOR_BLOCK.get())
+                .define('C', Items.COBBLESTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .pattern("III")
+                .pattern("IGI")
+                .pattern("CCC")
+                .unlockedBy("has_glass", has(Tags.Items.GLASS_BLOCKS))
+                .unlockedBy("has_cobble", has(Items.COBBLESTONE))
+                .unlockedBy("has_iron", has(Items.IRON_INGOT))
+                .save(recipeOutput);
+
+
         simpleCookingRecipe(recipeOutput, "blanch_algae", RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe :: new, 200, ModItems.RED_ALGAE_PIECE, ModItems.BLANCHED_RED_ALGAE, 0.25f);
 
 
@@ -53,6 +72,18 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(ModItems.FILTER_CLOTH)
                 .unlockedBy("has_red_algae", has(ModItems.BLANCHED_RED_ALGAE))
                 .unlockedBy("has_filter_cloth", has(ModItems.FILTER_CLOTH)).save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.WAX_PAPER.get())
+                .requires(Items.PAPER)
+                .requires(Items.HONEYCOMB)
+                .unlockedBy("has_paper", has(Items.PAPER))
+                .unlockedBy("has_honeycomn", has(Items.HONEYCOMB)).save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.AGARPLATE.get())
+                .requires(ModItems.EMPTY_PETRI_DISH)
+                .requires(ModItems.AGAR_CUBE)
+                .unlockedBy("has_agar", has(ModItems.AGAR_CUBE))
+                .unlockedBy("has_petri", has(ModItems.EMPTY_PETRI_DISH)).save(recipeOutput, "agarplate2");
 
 
     }

@@ -39,8 +39,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.PORTABELLA_MYCELIUM.get());
         dropSelf(ModBlocks.AGAR_BLOCK.get());
+        dropSelf(ModBlocks.INCUBATOR_BLOCK.get());
         add(ModBlocks.RED_ALGAE.get(), createMultiItemTable(ModItems.RED_ALGAE_PIECE, 4.0F));
         add(ModBlocks.PORTABELLA_MUSHROOM.get(),
                 createCropDropsNoSeeds(ModBlocks.PORTABELLA_MUSHROOM.get(), ModItems.PORTABELLA_MUSHROOM.get(), lootItemConditionBuilder));

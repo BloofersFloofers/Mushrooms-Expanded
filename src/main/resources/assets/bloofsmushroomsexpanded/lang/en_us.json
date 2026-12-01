@@ -1,14 +1,19 @@
 {
-  "item.bloofsmushroomsexpanded.emptyagarplate": "Empty Agar Plate",
+  "item.bloofsmushroomsexpanded.agarplate": "Agar Plate",
   "item.bloofsmushroomsexpanded.portabellamushroom": "Portabella Mushroom",
   "item.bloofsmushroomsexpanded.redalgaepiece": "Red Algae Piece",
   "item.bloofsmushroomsexpanded.blanchedredalgae": "Blanched Red Algae",
   "item.bloofsmushroomsexpanded.filtercloth": "Filter Cloth",
   "item.bloofsmushroomsexpanded.agarcube": "Agar Cube",
+  "item.bloofsmushroomsexpanded.waxpaper": "Wax Paper",
+  "item.bloofsmushroomsexpanded.emptypetridish": "Empty Petri Dish",
 
   "block.bloofsmushroomsexpanded.portabella_mycelium": "Portabella Mycelium",
   "block.bloofsmushroomsexpanded.portabella_mushroom": "Portabella Mushroom",
   "block.bloofsmushroomsexpanded.red_algae": "Red Algae",
+  "block.bloofsmushroomsexpanded.agar_block": "Agar Block",
+  "block.bloofsmushroomsexpanded.incubator_block": "Incubator",
 
-  "tooltip.bloofsmushroomsexpanded.emptyagarplate" : "There is no spores in here."
+  "tooltip.bloofsmushroomsexpanded.emptyagarplate" : "There is no spores in here.",
+  "tooltip.bloofsmushroomsexpanded.fullygrown" : "FULLY GROWN"
 }

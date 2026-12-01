@@ -6,9 +6,34 @@
   "overrides": [
     {
       "predicate": {
+        "bloofsmushroomsexpanded:growth": 0,
         "bloofsmushroomsexpanded:used": 1
       },
       "model": "bloofsmushroomsexpanded:item/agarplate_used"
+    },
+    {
+      "predicate": {
+        "bloofsmushroomsexpanded:growth": 0.25
+      },
+      "model": "bloofsmushroomsexpanded:item/agarplate_growth1"
+    },
+    {
+      "predicate": {
+        "bloofsmushroomsexpanded:growth": 0.50
+      },
+      "model": "bloofsmushroomsexpanded:item/agarplate_growth2"
+    },
+    {
+      "predicate": {
+        "bloofsmushroomsexpanded:growth": 0.75
+      },
+      "model": "bloofsmushroomsexpanded:item/agarplate_growth3"
+    },
+    {
+      "predicate": {
+        "bloofsmushroomsexpanded:growth": 1.0
+      },
+      "model": "bloofsmushroomsexpanded:item/agarplate_growth4"
     }
   ]
 }
